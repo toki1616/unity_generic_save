@@ -47,7 +47,7 @@ namespace My.Save
         private void LoadAndCreateItems()
         {
             //保存データ読み込み
-            TestEnemys data = SaveUtils.Load<TestEnemys>("Enemys");
+            TestEnemys data = JsonSaveUtils.Load<TestEnemys>("Enemys");
 
             Debug.Log("Loaded: " + data.GetLogString());
 
@@ -80,7 +80,7 @@ namespace My.Save
 
             //JSON保存
             TestEnemys saveData = new TestEnemys(list);
-            SaveUtils.Save("Enemys", saveData);
+            JsonSaveUtils.Save("Enemys", saveData);
 
             Debug.Log("Saved: " + saveData.GetLogString());
         }
